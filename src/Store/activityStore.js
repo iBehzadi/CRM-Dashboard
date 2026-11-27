@@ -9,7 +9,7 @@ const useActivityStore = create((set, get) => ({
   fetchActivities: async () => {
     try {
       const res = await fetchData(
-        "activities?populate=lead&pagination[pageSize]=100",
+        "activities?populate=lead",
       );
       set({ activities: res.data });
     } catch (error) {
