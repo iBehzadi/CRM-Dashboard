@@ -8,6 +8,7 @@ import {
 } from "react-icons/fi";
 import useAuthStore from "../../Store/authStore";
 import useThemeStore from "../../Store/themeStore";
+import { Link } from "react-router-dom";
 
 const Navbar = ({ onMenuClick }) => {
   const user = useAuthStore((state) => state.user);
@@ -61,7 +62,9 @@ const Navbar = ({ onMenuClick }) => {
           {/* Profile */}
           <button className="flex items-center gap-2 group relative">
             <div className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center dark:bg-blue-500/10">
-              <FiUser className="text-blue-600 dark:text-blue-400" size={20} />
+              <Link to={user ? "/profile" : "/login"}>
+                <FiUser size={18} className="text-blue-600 dark:text-blue-400" />
+              </Link>
             </div>
 
             <div className="hidden sm:block text-right">
